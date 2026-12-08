@@ -1,0 +1,7 @@
+package com.fabricaciones.joyeria;
+import android.app.*;import android.os.*;import android.content.*;import android.net.Uri;import android.webkit.*;
+public class MainActivity extends Activity {
+WebView w; ValueCallback<Uri[]> cb;
+public void onCreate(Bundle b){super.onCreate(b);w=new WebView(this);setContentView(w);w.getSettings().setJavaScriptEnabled(true);w.getSettings().setDomStorageEnabled(true);w.getSettings().setAllowFileAccess(true);w.getSettings().setAllowFileAccessFromFileURLs(true);w.getSettings().setAllowUniversalAccessFromFileURLs(true);w.setWebViewClient(new WebViewClient(){public boolean shouldOverrideUrlLoading(WebView v,String u){return !u.startsWith("file:///android_asset/");}});w.setWebChromeClient(new WebChromeClient(){public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> c,FileChooserParams p){if(cb!=null)cb.onReceiveValue(null);cb=c;try{startActivityForResult(p.createIntent(),9);}catch(Exception e){cb.onReceiveValue(null);cb=null;}return true;} });w.loadUrl("file:///android_asset/index.html");}
+protected void onActivityResult(int r,int s,Intent d){super.onActivityResult(r,s,d);if(r==9&&cb!=null){cb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(s,d));cb=null;}}
+}
