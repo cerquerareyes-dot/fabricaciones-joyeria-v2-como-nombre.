@@ -1,5 +1,5 @@
 plugins { id 'com.android.application' version '8.7.3' }
 android { namespace 'com.fabricaciones.joyeria'; compileSdk 35
-defaultConfig { applicationId 'com.fabricaciones.joyeria'; minSdk 23; targetSdk 32; versionCode 1; versionName '2.0' }
+defaultConfig { applicationId 'com.fabricaciones.joyeria.v2.independent'; minSdk 23; targetSdk 35; versionCode 2; versionName '2.1' }
 sourceSets { main { assets.srcDirs = ['../../'] } }
 }
